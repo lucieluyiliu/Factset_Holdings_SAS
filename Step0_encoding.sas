@@ -6,11 +6,10 @@
 proc options option=encoding define;
 run;
 
-
 options dlcreatedir;
 libname factset ('S:/factset/own_v5','S:/factset/common');
 libname fswork 'S:/FSWORK/';
-libname sasuser '~/sasuser.v94';
+/*libname sasuser '~/sasuser.v94';*/
 %include 'D:/factset_holdings/auxiliaries2024.sas';
 %include 'D:/factset_holdings/functions.sas';
 %let exportfolder=S:/FSWORK/; 

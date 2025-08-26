@@ -38,6 +38,7 @@ from fswork.v1_holdingsmf
 group by factset_fund_id, quarter;
 
 
+proc sql; select count(distinct factset_fund_id) from fswork.v1_holdingsmf;
 
 proc sql;
 create table fswork.fund_totalmktcap as 

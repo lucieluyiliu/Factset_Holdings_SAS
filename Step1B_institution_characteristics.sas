@@ -74,6 +74,7 @@ sum(dollarholding*(1-is_dom)) as AUM_for
 from fswork.v1_holdingsall_aug
 group by factset_entity_id, quarter, inst_origin;
 
+
 /*Distribution of AUM EMs*/
 proc sort data=fswork.inst_aum; by inst_origin; run;
 
@@ -184,7 +185,6 @@ and a.quarter=b.quarter;
 proc sort data=fswork.ctryinst nodupkey; by factset_entity_id quarter; run;
 
 
-
 proc sql;
 create table fswork.regioninst as 
 select 
@@ -242,23 +242,23 @@ proc sql; select max(quarter) from fswork.inst_isglobal;
 
 /*Check who are the largest global institutions by end of 2022 and what is their maximum country and region weight*/
 proc sql; 
-create table fswork.institutiontype2023 as 
+create table fswork.institutiontype2024 as 
 select  a.factset_entity_id, b.entity_proper_name,
 case when iscountry=1 then 'ctry fund'
 when isregion=1 then 'region fund'
-else 'global fund' end as insttype, inst_country, sec_country, maxctryweight, region, maxregionweight, aum 
+else 'global fund' end as insttype, iso_country as inst_country, sec_country, maxctryweight, region, maxregionweight, aum 
 from fswork.inst_isglobal a, factset.edm_standard_entity b
 where a.factset_entity_id=b.factset_entity_id
-and a.quarter=202304
+and a.quarter=202404
 order by calculated insttype, aum desc;
 
 
 /*What are the biggest country, region and global institution from each country, for sanity check*/
 proc sql; 
-create table fswork.max_inst_iso_2023 as 
+create table fswork.max_inst_iso_2024 as 
 select a.factset_entity_id, a.entity_proper_name, a.aum, a.inst_country, a.insttype, a.sec_country, a.maxctryweight, a.region, a.maxregionweight
-from fswork.institutiontype2023 a, 
-(select max(aum) as maxaum, inst_country, insttype from fswork.institutiontype2023 group by inst_country, insttype) b
+from fswork.institutiontype2024 a, 
+(select max(aum) as maxaum, inst_country, insttype from fswork.institutiontype2024 group by inst_country, insttype) b
 where a.inst_country=b.inst_country
 and a.insttype=b.insttype
 and a.aum=b.maxaum
@@ -296,11 +296,37 @@ order by calculated year desc;
 
 /*import country market portfolio weight Datastream+Worldscope*/
 /*Assign country using domicile location*/
-proc import datafile= 'D:/factset_holdings/ctry_mktcap_weight.csv'
-        out=fswork.mktcap_share
-        dbms=csv
-        replace;
+/*proc import datafile= 'D:/Dropbox/JMP/Data/ctry_weight_BM.csv'*/
+/*        out=fswork.ctry_weight_BM*/
+/*        dbms=csv*/
+/*        replace;*/
 
+/* Import country market-portfolio weights */
+data fswork.ctry_weight_BM;
+    infile "D:\Dropbox\JMP\Data\ctry_weight_BM.csv"
+           dsd               /* comma delimiter + quoted strings */
+           firstobs=2        /* skip header row */
+           lrecl=32767
+           truncover;
+
+    /* Variable attributes */
+    length ISO3 $3;          /* sets storage length */
+    informat  year 8.
+              excntryW excntryMV locW locMV WBW WBMV best32.;
+    format    year 8.
+              excntryW excntryMV locW locMV WBW WBMV best32.; /* or best12. */
+
+    /* Read the data (list input) */
+    input
+        year
+        ISO3 :$3.
+        excntryW
+        excntryMV
+        locW
+        locMV
+        WBW
+        WBMV;
+run;
 
 /*Import country market portfolio weight CRSP+Compustat*/
 /*Assign country using listing location*/
@@ -309,23 +335,22 @@ proc import datafile= 'D:/factset_holdings/ctry_mktcap_weight.csv'
 /*        dbms=csv*/
 /*        replace;*/
 
+/*Update 2025-07-31: use Compustat+CRSP benchmark weight*/
 
 proc sql;
 create table fswork.inst_homebias as 
 select a.factset_entity_id,a.quarter, a.year, inst_country,
 sum(ctry_weight*is_dom) as homeweight,
-calculated homeweight-weight as homebias,
-(calculated homeweight-weight)/(1-weight) as homebias_norm,
-calculated homeweight-weight_float as homebias_float,
-(calculated homeweight-weight_float)/(1-weight_float) as homebias_floatnorm
+calculated homeweight-excntryW as homebias,
+(calculated homeweight-excntryW)/(1-excntryW) as homebias_norm
 
 from fswork.inst_country_weight a,
-fswork.mktcap_share b,
+fswork.ctry_weight_bm b,
 ctry c
 where a.inst_country=c.iso
-and c.iso3=b.iso
+and c.iso3=b.iso3
 and a.year=b.year
-group by factset_entity_id, a.quarter, a.year, inst_country, weight, weight_float;
+group by factset_entity_id, a.quarter, a.year, inst_country, excntryW;
 quit;
 
 proc sort data=fswork.inst_homebias nodupkey; by factset_entity_id quarter; run;
@@ -339,15 +364,15 @@ proc sort data=fswork.inst_homebias nodupkey; by factset_entity_id quarter; run;
 proc sql;
 create table fswork.inst_foreignbias as 
 select a.factset_entity_id,a.quarter, a.year, inst_country, sec_country,
-case when ctry_weight>weight then (ctry_weight-weight)/(1-weight)
-when ctry_weight<weight then (ctry_weight-weight)/weight
+case when ctry_weight>excntryW then (ctry_weight-excntryW)/(1-excntryW)
+when ctry_weight<excntryW then (ctry_weight-excntryW)/excntryW
 end as foreign_bias
 
 from fswork.inst_country_weight a,
-fswork.mktcap_share b,
+fswork.ctry_weight_bm b,
 ctry c
 where a.sec_country=c.iso
-and c.iso3=b.iso
+and c.iso3=b.iso3
 and a.year=b.year;
 quit;
 
@@ -454,7 +479,6 @@ and b.adj_holding ne 0
 and b.adj_price is not null
 order by a.factset_entity_id, a.fsym_id, a.quarter;
 
-
 proc sql;
 create table fswork.inst_churn_ratio as 
 select quarter, factset_entity_id,
@@ -463,9 +487,9 @@ min(sum(trade_buy)/sum(aum), sum(trade_sell)/sum(aum)) as CR_adj
 from fswork.inst_churn
 group by quarter, factset_entity_id;
 
-proc sql;
-update fswork.inst_churn_ratio
-set cr=2 where cr>2; /*only 196 instances though*/
+	proc sql;
+	update fswork.inst_churn_ratio
+	set cr=2 where cr>2; /*only 232 instances though*/
 
 proc univariate /*spike at 0*/
 data=fswork.inst_churn_ratio;
@@ -506,7 +530,7 @@ run;
 proc sql;
 create table fswork.inst_characteristics as 
 select a.factset_entity_id, a.quarter, a.aum, 
-b.homebias, b.homebias_norm, b.homebias_float, b.homebias_floatnorm,
+b.homebias, b.homebias_norm, 
 c.activeshare, d.cr, d.cr_ma,
 d.cr_adj, d.cr_adj_ma, 
 n, n_dom, n_for,
@@ -575,9 +599,11 @@ run;
 /*Quarterly frequency*/
 /*2024-03-18: 583,801 after 2023 Dec*/
 /*2024-09-04: 593,078 by 2023 Dec after update FactSet*/
+/*2025-07-31: 640,795 by 2024 Dec update*/
 proc sql; select count(*) from fswork.inst_characteristics;
 
 /*2024-03-18: 300,627 after filtering*/
+/*2025-07-31: 326,337 after filtering*/
 
 proc sql;
 create table fswork.inst_filtered as 
@@ -604,7 +630,6 @@ run;
 
 
 /*#8. Institution-firm level invesetment horizon*/
-
 
 data fswork.investment_horizon (keep=factset_entity_id fsym_id horizon quarter);
     set fswork.v1_holdingsall;

@@ -176,7 +176,7 @@ where factset_Entity_id ne factset_inst_entity_id;
 proc sort data=fswork.funds nodupkey; by factset_fund_id; run;
 
 proc export data= fswork.funds
-    outfile= 'S:\DFSWORK\factset_funds.csv'
+    outfile= 'S:\FSWORK\factset_funds.csv'
     replace;run;
 
 

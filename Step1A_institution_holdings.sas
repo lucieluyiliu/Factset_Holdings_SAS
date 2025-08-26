@@ -37,7 +37,7 @@ run;
 %let sqtr = 200001;
 
 * ending quarter (YYYY0Q);
-%let eqtr = 202304;
+%let eqtr = 202502;
 
 * roll forward missing reports (0/1);
 %let roll = 1;
@@ -73,7 +73,6 @@ mic_exchange t2
 where t1.mic_exchange_code=t2.mic_exchange_code;
 
 
-
 /*add dummies for local stock and depository receipts*/
 
 proc sql;
@@ -104,7 +103,7 @@ on( a.factset_entity_id=b.factset_entity_id);
 * starting quarter (YYYY0Q);
 %let sqtr = 200001;
 
-%let eqtr = 202304;
+%let eqtr = 202502;
 * ending quarter (YYYY0Q);
 proc sql;
 select year(maxdate)*100+qtr(maxdate) into: eqtr
@@ -151,6 +150,13 @@ from fswork.prices_historical
 where mod(month,100) in (3,6,9,12)
 and own_mktcap is not missing;
 
+/*Remove errouneous market cap OI SA PFD, this is important for getting the AUM correct as I use io*mktcap to compute dollarholding*/
+data fswork.sec_mktcap;
+   set fswork.sec_mktcap;
+   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
+run;
+
+
 
 /*Optional: company-level market cap*/
 
@@ -163,15 +169,13 @@ from factset.own_sec_prices_eq a, fswork.own_basic b
 where a.fsym_ID eq b.fsym_ID
 and b.issue_type ne 'AD' and b.fref_security_type ne 'TEMP';
 /*new filter from Ferreira and Matos that fref_security_type is not TEMP*/
-/*Filtert below removed in latest code*/
+/*Filter below removed in latest code*/
 
 * exclude securities labeled as "EQ" in ownership but "TEMP" in factset common;
 * exclude unilever ADR classified as "EQ";
 
 /*proc sql;*/
 /*delete from own_mktcap1 where fsym_id eq 'DXVFL5-S' and price_date ge '30SEP2015'd;*/
-
-
 
 proc sql; select count(*) from own_mktcap1;
 
@@ -268,6 +272,13 @@ set fswork.v0_holdings13f;
 if dollarholding gt sec_mv then delete;
 run;
 
+/*delete outlier Brazillian stock, this seems to be a problem in the 2025 July update*/  
+/*OI SA PFD*/
+data fswork.v0_holdings13f;
+   set fswork.v0_holdings13f;
+   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
+run;
+
 
 proc sql; select max(quarter) from fswork.v0_holdings13f;
 
@@ -280,7 +291,6 @@ create table fswork.own_fund_detail as
 select factset_fund_id, fsym_id, report_date, year(report_date)*100+qtr(report_date) as quarter, adj_holding
 from factset.own_fund_detail_eq
 where calculated quarter between &sqtr and &eqtr;
-
 
 
 /*last report date in each quarter*/
@@ -324,6 +334,14 @@ data fswork.v0_holdingsmf;
    if factset_fund_id='04B9J7-E' and fsym_id='C7R70B-S' then delete;
 run;
 
+/*delete outlier Brazillian stock, this seems to be a problem in the 2025 July update*/  
+/*OI SA PFD*/
+/*I might remove this now that I got rid of bad mktcap?*/
+data fswork.v0_holdingsmf;
+   set fswork.v0_holdingsmf;
+   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
+run;
+
 data fswork.v0_holdingsmf;
 set fswork.v0_holdingsmf;
 if dollarholding=. or sec_mv=. then delete;
@@ -338,7 +356,6 @@ run;
 
 /**#5 imputing missing ownership**/
 
-	
 	proc sql;
 	create table sym_range as
 	select fsym_ID, year(termination_date)*100+qtr(termination_date) as maxofqtr
@@ -419,36 +436,36 @@ run;
 	
 /* 	without aggregation, add roll over but do not roll over price */
 	proc sql; 
-	create table fswork.v1_holdings13f as 
+	create table v1_holdings13f as 
 
 	select factset_entity_id, fsym_ID, quarter, io_sec, io_firm, adj_holding from fswork.v0_holdings13f
 			union all corr
 	select factset_entity_id, fsym_ID, quarter, io_sec, io_firm, adj_holding from inserts_13f;
 	
-	proc sort data=fswork.v1_holdings13f nodupkeys; by factset_entity_id fsym_id quarter; run;
+	proc sort data=v1_holdings13f nodupkeys; by factset_entity_id fsym_id quarter; run;
 	
 proc sql; select count(*) from fswork.sec_mktcap;
 
 	/*assume dollar holding=rolled over io times quarter end mktcap*/
 	proc sql; 
-	create table fswork.v1_holdings13f as 
+	create table v1_holdings13f as 
 	select a.factset_entity_id, a.fsym_id, a.quarter, a.adj_holding, b.adj_price,
 /* 	a.adj_holding*adj_price/1000000 as valueholding,  */
 	io_sec, a.io_firm, a.io_sec*b.own_mktcap as dollarholding
 /* 	calculated valueholding-calculated dollarholding as diff */
-	from fswork.v1_holdings13f a left join fswork.sec_mktcap b 
+	from v1_holdings13f a left join fswork.sec_mktcap b 
 	on(a.quarter=b.quarter
 	and a.fsym_id=b.fsym_id);
 
 
   proc sql;
   select count(*) 
-  from fswork.v1_holdings13f
+  from v1_holdings13f
   where dollarholding ne . and dollarholding ne 0;
 
 	
 	data fswork.v1_holdings13f;
-    set fswork.v1_holdings13f;
+    set v1_holdings13f;
     if dollarholding=. or dollarholding=0 then delete;
     run;
 
@@ -491,7 +508,7 @@ proc sql; select count(*) from fswork.sec_mktcap;
 	group by factset_fund_id;
 
 	/*I stopped here*/
-
+  
 	proc sql;
 	create table roll1mf as
 	select a.*,
@@ -545,42 +562,33 @@ proc sql; select count(*) from fswork.sec_mktcap;
 
     /*do not rollover price information because legacy price is not useful*/
     proc sql;
-    create table fswork.v1_holdingsmf as 
+    create table v1_holdingsmf as 
     select factset_fund_id, fsym_ID, quarter, io_sec, io_firm,  adj_holding from fswork.v0_holdingsmf
 			union all corr
     select factset_fund_id, fsym_ID, quarter, io_sec, io_firm,  adj_holding from inserts_mf;
     
-    proc sort data=fswork.v1_holdingsmf nodupkeys; by factset_fund_id fsym_id quarter; run;
+    proc sort data=v1_holdingsmf nodupkeys; by factset_fund_id fsym_id quarter; run;
 
 
 	proc sql; 
-	create table fswork.v1_holdingsmf as 
+	create table v1_holdingsmf as 
 	select a.factset_fund_id, a.fsym_id, a.quarter, a.adj_holding, b.adj_price,
 /* 	a.adj_holding*adj_price/1000000 as valueholding,  */
 	io_sec, io_firm, a.io_sec*b.own_mktcap as dollarholding
 /* 	calculated valueholding-calculated dollarholding as diff */
-	from fswork.v1_holdingsmf a left join fswork.sec_mktcap b 
+	from v1_holdingsmf a left join fswork.sec_mktcap b 
 	on( a.quarter=b.quarter
 	and a.fsym_id=b.fsym_id);
 	
-	proc sort data=fswork.v1_holdingsmf nodupkeys; by factset_fund_id fsym_id quarter; run;
+	proc sort data=v1_holdingsmf nodupkeys; by factset_fund_id fsym_id quarter; run;
 	
-	proc sql; 
-    CREATE TABLE test AS
-    SELECT count(*) FROM fswork.v1_holdingsmf 
-    WHERE dollarholding ne . AND dollarholding ne 0;
-
-	proc sql; 
-    CREATE TABLE test AS
-    SELECT count(*) FROM fswork.v1_holdingsmf 
-    WHERE dollarholding is not null;
-
 
     data fswork.v1_holdingsmf;
-    set fswork.v1_holdingsmf;
+    set v1_holdingsmf;
     if dollarholding=. or dollarholding=0 then delete;
     run;
 
+	/*2025-08-26 I stopped here*/
  
 	proc sql;
 	create table fswork.v2_holdingsmf as
@@ -667,11 +675,10 @@ from (
 		)
 group by factset_entity_id, fsym_id, quarter, adj_price;
 
-
 proc sort data=fswork.v1_holdingsall nodupkeys; by factset_entity_id fsym_id quarter; run;
 
-/*169177664*/
-proc sql; create table count as select count(*) from home.v1_holdingsall;
+/*187130000*/
+proc sql; create table count as select count(*) from fswork.v1_holdingsall;
 
 
 proc univariate data=fswork.v1_holdingsall;
@@ -682,7 +689,6 @@ run;
 
 
 /*Security level Adj_factor: sum across institutions at security level*/
-
 proc sql;
 create table fswork.adjfactor_sec as
 select fsym_id, quarter, sum(io_sec) as io_sec, max(calculated io_sec, 1) as adjf
@@ -690,7 +696,7 @@ from fswork.v1_holdingsall
 group by fsym_id, quarter;
 quit;
 
-proc univariate data=home.adjfactor_sec;
+proc univariate data=fswork.adjfactor_sec;
 var adjf;
 run;
 
@@ -704,10 +710,9 @@ group by company_id, quarter;
 quit;
 
 /*Firm level more abnormal*/
-proc univariate data=home.adjfactor_firm;
+proc univariate data=fswork.adjfactor_firm;
 var adjf;
 run;
-
 
 /*Make adjustment to security-level ownership, add firm-information and factset market cap*/
 proc sql; 

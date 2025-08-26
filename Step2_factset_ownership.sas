@@ -130,8 +130,6 @@ select  t1.company_id, t1.quarter, t1.factset_entity_id, t1.sec_country, t1.inst
 from fswork.v2_holdingsall_firm t1
 order by t1.company_id, t1.quarter, io desc;
 
-proc sql; select distinct inst_origin from fswork.v2_holdingsall_firm;
-
 
 /*Aggregate at the firm-level*/
 

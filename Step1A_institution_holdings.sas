@@ -37,7 +37,7 @@ run;
 %let sqtr = 200001;
 
 * ending quarter (YYYY0Q);
-%let eqtr = 202502;
+%let eqtr = 202501;
 
 * roll forward missing reports (0/1);
 %let roll = 1;
@@ -51,7 +51,7 @@ in between two report dates. Each report is valid for 7 quarters;
 
 /*#1: subset of qualifying securities*/
 
-* proxy for termination date from security prices table;
+* proxy for termination date from security prices table latest price 2025-05-31 so data ends 2025Q1; 
 proc sql;
 create table termination as
 select fsym_ID, max(price_date) format=YYMMDD10. as termination_date
@@ -103,7 +103,7 @@ on( a.factset_entity_id=b.factset_entity_id);
 * starting quarter (YYYY0Q);
 %let sqtr = 200001;
 
-%let eqtr = 202502;
+%let eqtr = 202501;
 * ending quarter (YYYY0Q);
 proc sql;
 select year(maxdate)*100+qtr(maxdate) into: eqtr
@@ -139,6 +139,12 @@ from	 factset.own_sec_prices_eq a,
 where	 (a.fsym_ID = b.fsym_ID and a.price_date = b.maxdate)
 order by a.fsym_ID, calculated month;
 
+/*Remove errouneous shares outsatnding OI SA PFD, this is important for getting the AUM correct as I use io*mktcap to compute dollarholding*/
+data fswork.prices_historical;
+   set fswork.prices_historical;
+   if fsym_id='CX7V8V-S' and month in (200009, 200010, 200011, 200012) then delete;
+run;
+
 * ......................................................................................;
 * Market Cap Procedure; 
 * ......................................................................................;
@@ -149,14 +155,6 @@ select fsym_ID, quarter, own_mktcap, adj_price, adj_shares_outstanding
 from fswork.prices_historical
 where mod(month,100) in (3,6,9,12)
 and own_mktcap is not missing;
-
-/*Remove errouneous market cap OI SA PFD, this is important for getting the AUM correct as I use io*mktcap to compute dollarholding*/
-data fswork.sec_mktcap;
-   set fswork.sec_mktcap;
-   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
-run;
-
-
 
 /*Optional: company-level market cap*/
 
@@ -173,11 +171,6 @@ and b.issue_type ne 'AD' and b.fref_security_type ne 'TEMP';
 
 * exclude securities labeled as "EQ" in ownership but "TEMP" in factset common;
 * exclude unilever ADR classified as "EQ";
-
-/*proc sql;*/
-/*delete from own_mktcap1 where fsym_id eq 'DXVFL5-S' and price_date ge '30SEP2015'd;*/
-
-proc sql; select count(*) from own_mktcap1;
 
 /*company level monthly mv*/
 
@@ -272,13 +265,6 @@ set fswork.v0_holdings13f;
 if dollarholding gt sec_mv then delete;
 run;
 
-/*delete outlier Brazillian stock, this seems to be a problem in the 2025 July update*/  
-/*OI SA PFD*/
-data fswork.v0_holdings13f;
-   set fswork.v0_holdings13f;
-   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
-run;
-
 
 proc sql; select max(quarter) from fswork.v0_holdings13f;
 
@@ -327,19 +313,10 @@ and t1.month eq t3.month
 and t1.month = t4.month
 and t2.factset_entity_id=t4.factset_entity_id;
 
-
 /*delete outlier*/  
 data fswork.v0_holdingsmf;
    set fswork.v0_holdingsmf;
    if factset_fund_id='04B9J7-E' and fsym_id='C7R70B-S' then delete;
-run;
-
-/*delete outlier Brazillian stock, this seems to be a problem in the 2025 July update*/  
-/*OI SA PFD*/
-/*I might remove this now that I got rid of bad mktcap?*/
-data fswork.v0_holdingsmf;
-   set fswork.v0_holdingsmf;
-   if fsym_id='CX7V8V-S' and quarter in (200003, 200004) then delete;
 run;
 
 data fswork.v0_holdingsmf;
@@ -677,7 +654,7 @@ group by factset_entity_id, fsym_id, quarter, adj_price;
 
 proc sort data=fswork.v1_holdingsall nodupkeys; by factset_entity_id fsym_id quarter; run;
 
-/*187130000*/
+/*187373254*/
 proc sql; create table count as select count(*) from fswork.v1_holdingsall;
 
 
@@ -696,9 +673,11 @@ from fswork.v1_holdingsall
 group by fsym_id, quarter;
 quit;
 
+
 proc univariate data=fswork.adjfactor_sec;
 var adjf;
 run;
+
 
 /*Firm-level Adj_factor*/
 proc sql;
@@ -792,15 +771,4 @@ where a.company_id=b.company_id
 and a.quarter=b.quarter;
 
 
-/*Find principal securities*/
-
-proc sql;
-create table fswork.principal_security as
-select *
-from factset.sym_coverage a
-left join factset.own_sec_entity_eq b on a.fsym_id eq b.fsym_id
-where b.factset_entity_id in (select distinct company_id from fswork.v2_holdingsall_firm)
-and b.factset_entity_id is not missing
-and a.fsym_id eq a.fsym_primary_equity_id
-order by b.factset_entity_id;
 

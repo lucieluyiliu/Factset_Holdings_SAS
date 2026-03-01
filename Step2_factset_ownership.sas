@@ -76,7 +76,7 @@ and a.company_id is not null
 and b.primary_sic_code is not null;
 
 
-/*#2. Firm-level ownership by insstitution origin and type*/
+/*#2. Firm-level ownership by institution origin and type*/
 
 proc sql;
 create table v3_holdingsall as
@@ -219,3 +219,40 @@ group by factset_entity_id,calculated year, calculated market
 having quarter=calculated maxqtr;
 quit;
 
+
+/*Import Morningstar Fund characteristics and mapping table*/
+
+data FSWORK.Msfsmap;
+%let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+infile 'D:\Dropbox\Flow-based International Spillover\Data\Morningstar\Morningstar universe 2025 February\MSFSmap.csv' delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+   informat FACTSET_FUND_ID $8. ;
+   informat FundId $10. ;
+   informat FS_name $48. ;
+   informat MS_name $50. ;
+   informat label $6. ;
+   informat match_score best32. ;
+   informat Type $5. ;
+     format FACTSET_FUND_ID $8. ;
+     format FundId $10. ;
+     format FS_name $48. ;
+     format MS_name $50. ;
+     format label $6. ;
+     format match_score best12. ;
+     format Type $5. ;
+  input
+      FACTSET_FUND_ID  $
+      FundId  $
+      FS_name  $
+      MS_name  $
+      label  $
+      match_score
+      Type  $;
+if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+run;
+
+
+
+/*proc import datafile= 'S:/FSWORK/ctry_weight_compustat.csv'*/
+/*        out=fswork.ctry_weight_compustat*/
+/*        dbms=csv*/
+/*        replace;*/

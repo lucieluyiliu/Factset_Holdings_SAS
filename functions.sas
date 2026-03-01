@@ -11,7 +11,7 @@ proc fcmp outlib=work.myfuncs.lionshares;
 			return(result);
 			endsub;
 	run;
-	quit;
+quit;
 	
 
 /*add semi-year*/	

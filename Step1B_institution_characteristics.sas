@@ -489,7 +489,7 @@ group by quarter, factset_entity_id;
 
 	proc sql;
 	update fswork.inst_churn_ratio
-	set cr=2 where cr>2; /*only 232 instances though*/
+	set cr=2 where cr>2; /*only 229 instances though*/
 
 proc univariate /*spike at 0*/
 data=fswork.inst_churn_ratio;
@@ -599,7 +599,7 @@ run;
 /*Quarterly frequency*/
 /*2024-03-18: 583,801 after 2023 Dec*/
 /*2024-09-04: 593,078 by 2023 Dec after update FactSet*/
-/*2025-07-31: 640,795 by 2024 Dec update*/
+/*2025-09-01: 640,945 by 2025 Q1 update*/
 proc sql; select count(*) from fswork.inst_characteristics;
 
 /*2024-03-18: 300,627 after filtering*/

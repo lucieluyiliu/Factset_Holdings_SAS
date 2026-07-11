@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_investor_history_length",
+  "source_file": "Step3_flows.sas",
+  "source_blob_sha": "a1c4aece07efa7f149079e85dad38f878a16e889",
+  "source_commit": "f0961e031558406d531f7e5c06203b5f2f58e0c4",
+  "notes": "Step3_flows.sas's 'Add investor history' section (inv_qtr / inst_hist_q) tracks how many consecutive quarters each institution has reported holdings, using a retain + first.factset_entity_id BY-group pattern plus a quarter_add(prev_q,1) continuity test to detect gaps. Copied the PROC SORT and DATA step verbatim; substituted a small mock n_now table (two institutions, one with a gap at 202404->202501 which is actually consecutive under quarter_add's own definition, one with a real gap at 202403->202501) in place of the FactSet-licensed fswork.v1_holdingsall-derived table their script reads. Also inlined the quarter_add PROC FCMP definition from functions.sas, which Step3_flows.sas relies on via %include. Hand-verified the len_hist sequence (1,2,3 reset to 1; 1,2,3) against the retain/first. logic."
+}

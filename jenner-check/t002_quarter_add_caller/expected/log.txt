@@ -1,0 +1,23 @@
+
+NOTE: Option OBS changed to 100.
+NOTE: PROC FCMP outlib=work.myfuncs.lionshares
+
+NOTE: Function quarter_add stored to work.myfuncs.lionshares.
+NOTE: PROC FCMP outlib=work.myfuncs.lionshares
+
+NOTE: Function semiyear_add stored to work.myfuncs.lionshares.
+NOTE: Option CMPLIB changed to WORK.MYFUNCS.
+NOTE: PROC FCMP outlib=work.myfuncs.lionshares
+
+NOTE: Function month_add stored to work.myfuncs.lionshares.
+NOTE: DATA period_arithmetic_check
+
+
+NOTE: Wrote period_arithmetic_check (6 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=period_arithmetic_check
+
+NOTE: PROC PRINT completed: 6 observations printed, 4 variables
+

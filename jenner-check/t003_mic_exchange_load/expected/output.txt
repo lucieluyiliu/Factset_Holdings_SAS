@@ -1,0 +1,26 @@
+                                 mic_exchange.csv sample (mic_exchange.csv, this repo)                                  
+
+ISO  MIC_EXCHANGE_CODE
+DE   CGEE
+SG   SMEX
+US   NFSD
+GR   AAPA
+UA   XPRI
+GB   RBCT
+GB   TSRE
+GB   CHIO
+FR   MLES
+GB   NEXD
+
+... 15 more observations (showing 10 of 25)
+
+            securities joined to exchange country via mic_exchange (Step1A_institution_holdings.sas pattern)            
+
+ fsym_id  issue_type  ex_country  mic_exchange_code
+NFSD001-  EQ          US          NFSD
+AATS001-  EQ          US          AATS
+CGEE001-  EQ          DE          CGEE
+ASXV001-  EQ          AU          ASXV
+CAND001-  EQ          CA          CAND
+
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_mic_exchange_load",
+  "source_file": "Step1A_institution_holdings.sas (mic_exchange load) + mic_exchange.csv",
+  "source_blob_sha": "07d9c6589076e21c8a619cd614532c4bfac0d009",
+  "source_commit": "f0961e031558406d531f7e5c06203b5f2f58e0c4",
+  "notes": "Step1A_institution_holdings.sas opens with `data mic_exchange; infile 'D:/factset_holdings/mic_exchange.csv' ...` using this exact INFORMAT/FORMAT/INPUT statement set. Substituted the hardcoded infile path for an inlined DATALINES block containing a 25-row random sample of the actual mic_exchange.csv this repo ships at its root (source_blob_sha above is for mic_exchange.csv; the data step statements are copied verbatim from Step1A). Added a small mock securities table and reproduced the mic_exchange join Step1A performs downstream in its equity_secs table (attaching ex_country to a security via its mic_exchange_code) to exercise the join, not just the load."
+}

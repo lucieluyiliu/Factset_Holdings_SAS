@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_fund_hhi_activeshare",
+  "source_file": "Step1C_fund_characteristics.sas",
+  "source_blob_sha": "b154892d936f265b971251dfe9cf580e6f20d558",
+  "source_commit": "f0961e031558406d531f7e5c06203b5f2f58e0c4",
+  "notes": "Step1C_fund_characteristics.sas computes fund-level HHI (sum(weight**2)) and active share (Cremers-Petajisto style sum(abs(weight-mktweight))/2) from fswork.fund_weight, a table built upstream from the FactSet-licensed fswork/factset libraries. Kept the two PROC SQL aggregation statements (#4 fund_hhi, #5 fund_activeness) byte-for-byte identical to the source and substituted a small mock fund_weight table (2 funds x quarter, cap-weight-like portfolio vs market weights) with the same columns their query selects. Hand-verified HHI=0.2118 and activeshare=0.245 for FD00001A/202501 against the formulas."
+}

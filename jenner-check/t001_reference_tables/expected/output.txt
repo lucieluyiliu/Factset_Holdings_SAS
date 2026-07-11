@@ -1,0 +1,72 @@
+                              ctry: MSCI region/EM-DM classification (auxiliaries2024.sas)                              
+
+                ctry  iso  iso3         region  isem
+ARGENTINA             AR   ARG   Latin America  EM
+AUSTRALIA             AU   AUS   Asia Pacific   DM
+AUSTRIA               AT   AUT   Europe         DM
+BELGIUM               BE   BEL   Europe         DM
+BRAZIL                BR   BRA   Latin America  EM
+CANADA                CA   CAN   North America  DM
+CHILE                 CL   CHL   Latin America  EM
+CHINA                 CN   CHN   Asia Pacific   EM
+COLOMBIA              CO   COL   Latin America  EM
+CZECHIA               CZ   CZE   Europe         EM
+DENMARK               DK   DNK   Europe         DM
+EGYPT                 EG   EGY   Middle East    EM
+FINLAND               FI   FIN   Europe         DM
+FRANCE                FR   FRA   Europe         DM
+GERMANY               DE   DEU   Europe         DM
+GREECE                GR   GRC   Europe         EM
+HONG KONG             HK   HKG   Asia Pacific   DM
+HUNGARY               HU   HUN   Europe         EM
+INDIA                 IN   IND   Asia Pacific   EM
+INDONESIA             ID   IDN   Asia Pacific   EM
+IRELAND               IE   IRL   Europe         DM
+ISRAEL                IL   ISR   Middle East    DM
+ITALY                 IT   ITA   Europe         DM
+JAPAN                 JP   JPN   Asia Pacific   DM
+KUWAIT                KW   KWT   Middle East    EM
+LUXEMBOURG            LU   LUX   Europe         DM
+MALAYSIA              MY   MYS   Asia Pacific   EM
+MEXICO                MX   MEX   Latin America  EM
+MOROCCO               MA   MAR   Africa         FM
+NETHERLANDS           NL   NLD   Europe         DM
+NEW ZEALAND           NZ   NZL   Asia Pacific   DM
+NORWAY                NO   NOR   Europe         DM
+PAKISTAN              PK   PAK   Middle East    EM
+PERU                  PE   PER   Latin America  FM
+PHILIPPINES           PH   PHL   Asia Pacific   EM
+POLAND                PL   POL   Europe         EM
+PORTUGAL              PT   PRT   Europe         DM
+QATAR                 QA   QAT   Middle East    EM
+ROMANIA               RO   ROU   Europe         EM
+RUSSIA                RU   RUS   Europe         EM
+SAUDI ARABIA          SA   SAU   Middle East    EM
+SINGAPORE             SG   SGP   Asia Pacific   DM
+SOUTH AFRICA          ZA   ZAF   Africa         EM
+SOUTH KOREA           KR   KOR   Asia Pacific   EM
+SPAIN                 ES   ESP   Europe         DM
+SWEDEN                SE   SWE   Europe         DM
+SWITZERLAND           CH   CHE   Europe         DM
+TAIWAN                TW   TWN   Asia Pacific   EM
+THAILAND              TH   THA   Asia Pacific   EM
+TURKIYE               TR   TUR   Europe         EM
+UNITED ARAB EMIRATES  AE   ARE   Middle East    EM
+UNITED KINGDOM        GB   GBR   Europe         DM
+USA                   US   USA   North America  DM
+
+                              inst_type: Koijen-Yogo-Richmond institution category counts                               
+
+                                                   The FREQ Procedure
+
+                                                  Cumulative    Cumulative
+cat_institution_desc    Frequency    Percent     Frequency      Percent
+-----------------------------------------------------------------------------
+Broker                          5     17.24            5        17.24
+Government                      1      3.45            6        20.69
+Hedge Fund                      6     20.69           12        41.38
+Investment Advisor              7     24.14           19        65.52
+Long-term                       4     13.79           23        79.31
+Other stakeholders              1      3.45           24        82.76
+Private Banking                 5     17.24           29       100.00
+

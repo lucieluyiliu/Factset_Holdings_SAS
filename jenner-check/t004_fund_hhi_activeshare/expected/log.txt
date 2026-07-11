@@ -1,0 +1,27 @@
+
+NOTE: Option OBS changed to 100.
+NOTE: DATA fund_weight
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: Read 15 rows from DATALINES.
+NOTE: Wrote fund_weight (15 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table fund_hhi created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table fund_activeness created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table fund_characteristics created.
+NOTE: PROC SQL statement used.
+NOTE: PROC PRINT data=fund_characteristics
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+

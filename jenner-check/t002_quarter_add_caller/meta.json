@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_quarter_add_caller",
+  "source_file": "functions.sas",
+  "source_blob_sha": "bc92ec92d850a873ee89866677bb707571b38537",
+  "source_commit": "f0961e031558406d531f7e5c06203b5f2f58e0c4",
+  "notes": "functions.sas is a PROC FCMP library (quarter_add, semiyear_add, month_add) with no caller anywhere in the repo. Copied the three function definitions verbatim and added a small caller exercising each, including the exact usage pattern from Step1A_institution_holdings.sas's roll-forward-missing-reports logic (quarter_add(&eqtr,-&n2)). Verified the rollover arithmetic by hand for two cases (quarter_add(202501,-3)=202402, month_add(202503,7)=202510) -- both correct per the function's own algorithm."
+}

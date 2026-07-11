@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-11T06:14:00Z",
+  "_captured_run_id": "r_from_t003_self_check",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote mic_exchange (25 rows, 2 columns).",
+    "NOTE: Wrote securities_sample (6 rows, 3 columns).",
+    "NOTE: Table equity_secs_sample created.",
+    "NOTE: PROC PRINT completed: 5 observations printed, 4 variables"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-11T06:10:00Z",
+  "_captured_run_id": "r_from_t002_self_check",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Function quarter_add stored to work.myfuncs.lionshares.",
+    "NOTE: Function semiyear_add stored to work.myfuncs.lionshares.",
+    "NOTE: Function month_add stored to work.myfuncs.lionshares.",
+    "NOTE: Wrote period_arithmetic_check (6 rows, 4 columns)."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

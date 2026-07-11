@@ -1,0 +1,8 @@
+                           Fund HHI and active share (Step1C_fund_characteristics.sas #4/#5)                            
+
+factset_fund_id  quarter     hhi  activeshare
+FD00001A          202501  0.2118        0.245
+FD00001A          202502   0.225        0.235
+FD00002B          202501   0.352        0.245
+
+

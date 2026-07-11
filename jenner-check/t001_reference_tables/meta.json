@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_reference_tables",
+  "source_file": "auxiliaries2024.sas",
+  "source_blob_sha": "edd935be86cd573b50b2ed5621464c87c304a454",
+  "source_commit": "f0961e031558406d531f7e5c06203b5f2f58e0c4",
+  "notes": "Runs unmodified: auxiliaries2024.sas builds the repo's dual-listed-company (dlc), institution-type (inst_type, Koijen-Yogo-Richmond classification), country (ctry, MSCI DM/EM/FM), and common-law reference tables entirely from inline PROC SQL INSERT INTO VALUES statements -- no external libname or file needed. Appended a PROC PRINT + PROC FREQ at the end (additive only, no edits to the author's logic) so the run produces a visible listing of the tables their own script builds."
+}

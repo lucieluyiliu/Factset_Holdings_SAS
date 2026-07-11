@@ -1,0 +1,18 @@
+
+               The FCMP Procedure
+
+  Output Library: work.myfuncs.lionshares
+  User-defined Function: quarter_add
+
+                             Investor-quarter consecutive-history length (Step3_flows.sas)                              
+
+len_hist  prev_q  factset_entity_id    fsym_id  quarter     n
+       1  202404  0010VG-E           AAPL001-S   202404   200
+       2  202501  0010VG-E           AAPL001-S   202501   210
+       3  202502  0010VG-E           AAPL001-S   202502   220
+       1  202401  05K2VT-E           AAPL001-S   202401  1000
+       2  202402  05K2VT-E           AAPL001-S   202402  1050
+       3  202403  05K2VT-E           AAPL001-S   202403  1100
+       1  202501  05K2VT-E           AAPL001-S   202501  1500
+
+

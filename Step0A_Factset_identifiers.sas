@@ -106,6 +106,15 @@ left join factset.sym_sedol e on e.fsym_id=d.fsym_regional_id;
 
 proc sort data=fswork.funds nodupkey; by factset_fund_id fsym_id;  run;
 
+/*Share-class version: one row per fund and fsym_id. fswork.funds becomes one row per fund further below*/
+data fswork.funds_shareclass;
+set fswork.funds;
+run;
+
+proc export data= fswork.funds_shareclass
+    outfile= 'F:\FSWORK\factset_funds_shareclass.csv'
+    replace;run;
+
 proc sql; 
 create table 
 funds_fsym_ids as 

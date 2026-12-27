@@ -23,7 +23,7 @@ libname factset ('F:/factset/own_v5','F:/factset/common');
 
 libname fswork 'F:/FSWORK/';
 libname sasuser '~/sasuser.v94';
-%include 'D:/dropbox/factset_holdings/auxiliaries2023.sas';
+%include 'D:/dropbox/factset_holdings/auxiliaries2024.sas';
 %include 'D:/dropbox/factset_holdings/functions.sas';
 %let exportfolder=D:/jmp/; 
 

@@ -19,12 +19,12 @@
 /*#0. Preamble: include auxiliary tables*/
 * creates dual listed companies, institutional type tables, the list of countries to be considered (MSCI ACWI + Luxembourg (LU));
 options dlcreatedir;
-libname factset ('S:/factset/own_v5','S:/factset/common');
+libname factset ('F:/factset/own_v5','F:/factset/common');
 
-libname fswork 'S:/FSWORK/';
+libname fswork 'F:/FSWORK/';
 libname sasuser '~/sasuser.v94';
-%include 'D:/factset_holdings/auxiliaries2023.sas';
-%include 'D:/factset_holdings/functions.sas';
+%include 'D:/dropbox/factset_holdings/auxiliaries2023.sas';
+%include 'D:/dropbox/factset_holdings/functions.sas';
 %let exportfolder=D:/jmp/; 
 
 /*Augmented security-level holding with institution and security label*/
@@ -330,7 +330,7 @@ run;
 
 /*Import country market portfolio weight CRSP+Compustat*/
 /*Assign country using listing location*/
-/*proc import datafile= 'S:/FSWORK/ctry_weight_compustat.csv'*/
+/*proc import datafile= 'F:/FSWORK/ctry_weight_compustat.csv'*/
 /*        out=fswork.ctry_weight_compustat*/
 /*        dbms=csv*/
 /*        replace;*/

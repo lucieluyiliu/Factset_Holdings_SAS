@@ -7,13 +7,13 @@
 
 options dlcreatedir;
 
-libname factset ('S:/factset/own_v5','S:/factset/common');
+libname factset ('F:/factset/own_v5','F:/factset/common');
 
-libname fswork 'S:\FSWORK\';
+libname fswork 'F:\FSWORK\';
 
 libname sasuser '~/sasuser.v94';
 
-%include 'D:\factset_holdings\auxiliaries2024.sas';
+%include 'D:\dropbox\factset_holdings\auxiliaries2024.sas';
 
 proc sql; create table fswork.ctry as select * from ctry;
 
@@ -183,7 +183,7 @@ where factset_Entity_id ne factset_inst_entity_id;
 proc sort data=fswork.funds nodupkey; by factset_fund_id; run;
 
 proc export data= fswork.funds
-    outfile= 'S:\FSWORK\factset_funds.csv'
+    outfile= 'F:\FSWORK\factset_funds.csv'
     replace;run;
 
 
@@ -196,7 +196,7 @@ entity_type, entity_sub_type
 from factset.edm_standard_entity;
 
 proc export data= fswork.factset_entities
-    outfile= 'S:\FSWORK\factset_entities.csv'
+    outfile= 'F:\FSWORK\factset_entities.csv'
     replace;run;
 
 

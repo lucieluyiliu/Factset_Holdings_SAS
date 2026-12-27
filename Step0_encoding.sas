@@ -7,12 +7,12 @@ proc options option=encoding define;
 run;
 
 options dlcreatedir;
-libname factset ('S:/factset/own_v5','S:/factset/common');
-libname fswork 'S:/FSWORK/';
+libname factset ('F:/factset/own_v5','F:/factset/common');
+libname fswork 'F:/FSWORK/';
 /*libname sasuser '~/sasuser.v94';*/
-%include 'D:/factset_holdings/auxiliaries2024.sas';
-%include 'D:/factset_holdings/functions.sas';
-%let exportfolder=S:/FSWORK/; 
+%include 'D:/dropbox/factset_holdings/auxiliaries2024.sas';
+%include 'D:/dropbox/factset_holdings/functions.sas';
+%let exportfolder=F:/FSWORK/; 
 
 data factset.edm_standard_entity;
 set factset.edm_standard_entity  (encoding='any');

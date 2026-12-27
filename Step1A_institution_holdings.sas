@@ -11,13 +11,13 @@
 
 * creates dual listed companies, institutional type tables, the list of countries to be considered (MSCI ACWI + Luxembourg (LU));
 
-%include 'D:/factset_holdings/auxiliaries2024.sas';
-%include 'D:/factset_holdings/functions.sas';
-%let exportfolder=S:/FSWORK/; 
+%include 'D:/dropbox/factset_holdings/auxiliaries2024.sas';
+%include 'D:/dropbox/factset_holdings/functions.sas';
+%let exportfolder=F:/FSWORK/; 
 
 
 data mic_exchange;
-infile 'D:/factset_holdings/mic_exchange.csv' delimiter = ','
+infile 'D:/dropbox/factset_holdings/mic_exchange.csv' delimiter = ','
           missover DSD  lrecl = 32767
           firstobs = 2;
 informat ISO $2. ;

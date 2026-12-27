@@ -18,8 +18,8 @@ If you use this code, please cite:
 | `Step2_factset_ownership.sas` | Aggregates holdings to security-level and firm-level ownership, and imports the FactSet to Morningstar fund map. |
 | `Step3_flows.sas` | Calculates quarterly flows by investor and destination country. See [README_Step3_flows.md](README_Step3_flows.md). |
 | `functions.sas` | Helper functions. |
-| `auxiliaries2024.sas` | Helper tables, used by Step0, Step1A, Step2 and Step3. |
-| `auxiliaries2023.sas` | Helper tables, used by Step1B and Step1C. Region labels differ from the 2024 version. |
+| `auxiliaries2024.sas` | Helper tables, used by all steps. Regions follow geography only, as in Jensen, Kelly and Pedersen (2023). |
+| `auxiliaries2023.sas` | Earlier version, no longer used. Regions also split by development status. |
 
 ## Run order
 

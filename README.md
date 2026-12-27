@@ -1,17 +1,48 @@
 # FactSet_Holdings
 This repository contains SAS code that produces the same results as its companion postgreSQL code
-- Step1A:Aggregates 13F and fund-level reports in FactSet at the security level to quarterly holdings, dollar holdings
 
-- Step1B:Calculates institution portfolio-level characteristics.
+## Scripts
 
-- Step2:Aggregate holdings to security-level and firm-level ownership.
+| Script | Purpose |
+|---|---|
+| `Step0A_Factset_identifiers.sas` | Compiles identifiers for funds, institutions, companies and securities. Run it in two parts (see Run order). |
+| `Step1A_institution_holdings.sas` | Aggregates 13F and fund-level reports to quarterly holdings and dollar holdings at the security level. |
+| `Step1B_institution_characteristics.sas` | Calculates institution portfolio characteristics. |
+| `Step1C_fund_characteristics.sas` | Calculates fund portfolio characteristics, including the number of securities per fund and quarter (`fswork.fund_nsecurities`). |
+| `Step2_factset_ownership.sas` | Aggregates holdings to security-level and firm-level ownership, and imports the FactSet to Morningstar fund map. |
+| `Step3_flows.sas` | Calculates quarterly flows by investor and destination country. See [README_Step3_flows.md](README_Step3_flows.md). |
+| `functions.sas` | Helper functions. |
+| `auxiliaries2024.sas` | Helper tables, used by Step0, Step1A, Step2 and Step3. |
+| `auxiliaries2023.sas` | Helper tables, used by Step1B and Step1C. Region labels differ from the 2024 version. |
 
-- Step0 compiles identifiers in FactSet for funds, institutions, companies and securities.
+## Run order
 
-- functions.sql includes helper functions
+1. `Step0A`, from the start to the section "Security and entity identifiers"
+2. `Step1A`
+3. `Step0A`, from "Security and entity identifiers" to the end, which uses tables from `Step1A`
+4. `Step1B`, `Step1C` and `Step2`
+5. `Step3_flows`
 
-- Auxiliaries2023.sql includes helper tables
+## Funds tables
 
+`Step0A` saves the funds table at two levels:
+
+| Level | Table | File in `F:\FSWORK` |
+|---|---|---|
+| One row per fund (`factset_fund_id`) | `fswork.funds` | `factset_funds.csv` |
+| One row per share class (`factset_fund_id` and `fsym_id`) | `fswork.funds_shareclass` | `factset_funds_shareclass.csv` |
+
+Join holdings or flows to `fswork.funds`. Joining them to the share-class table on `factset_fund_id` repeats every row once per share class.
+
+## Folders on the research server
+
+| Content | Folder |
+|---|---|
+| Code | `D:/dropbox/factset_holdings` |
+| Raw FactSet data | `F:/factset` |
+| Output tables (`fswork`) | `F:/FSWORK` |
+
+## Data cleaning
 
 The data cleaning procedure follows the SAS code of Ferreira and Matos (2008, JFE):
 

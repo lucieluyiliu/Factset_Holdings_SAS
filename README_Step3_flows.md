@@ -21,7 +21,7 @@ Fund reports                 v1_holdingsmf               v2_holdingsmf
 
 **Fund reports** come from mutual funds globally (`factset_fund_id`). Multiple funds can belong to the same managing institution and are rolled up using `own_ent_funds` (via `factset_inst_entity_id`).
 
-**Combined holdings** (`v1_holdingsall`) merge the two channels at the institution level. When an institution reports through both channels in the same quarter, 13F holdings take priority for U.S. securities, while fund holdings supplement non-U.S. securities.
+**Combined holdings** (`v1_holdingsall`) merge the two channels at the institution level. When an institution reports through both channels in the same quarter, 13F holdings are used for U.S. securities, and the larger of the 13F and fund holdings is used for non-U.S. securities.
 
 All holdings tables go through a **roll-forward** procedure (Step1A) that imputes missing quarters by carrying forward the most recent report for up to 7 quarters, provided the entity's last report was filed within 3 quarters of the sample end.
 

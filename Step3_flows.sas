@@ -190,7 +190,7 @@ and sec_country='US'
 and a.factset_entity_id=b.factset_entity_id;
 
 proc export data= fswork.inst_ctry_flow
-    outfile= 'D:Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\inst_ctry_flow.csv'
+    outfile= 'D:\Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\inst_ctry_flow.csv'
 replace;run;
 
 
@@ -320,7 +320,7 @@ select sum(entity_iso ne fund_iso)/sum(1) from fswork.fund_ctry_flow;
 
 
 proc export data= fswork.fund_ctry_flow
-    outfile= 'D:Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\fund_ctry_flow.csv'
+    outfile= 'D:\Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\fund_ctry_flow.csv'
 replace;run;
 
 
@@ -375,7 +375,7 @@ and b.fund_iso='CN'
 and sec_country ne 'CN';
 
 proc export data= cn_us_fund_list
-    outfile= 'D:Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\cn_us_fund_list.csv'
+    outfile= 'D:\Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\cn_us_fund_list.csv'
 replace;run;
 
 
@@ -597,6 +597,6 @@ order by quarter;
 
 
 proc export data= fswork.inst13f_ctry_flow
-    outfile= 'D:Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\inst13f_ctry_flow.csv'
+    outfile= 'D:\Dropbox\News-based Geoeconomic Risk\Economic outcomes\Data\inst13f_ctry_flow.csv'
 replace;run;
 

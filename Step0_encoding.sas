@@ -7,7 +7,7 @@ proc options option=encoding define;
 run;
 
 options dlcreatedir;
-libname factset ('F:/factset/own_v5','F:/factset/common');
+libname factset ('F:/FACTSET/own_v5','F:/FACTSET/common');
 libname fswork 'F:/FSWORK/';
 /*libname sasuser '~/sasuser.v94';*/
 %include 'D:/dropbox/factset_holdings/auxiliaries2024.sas';

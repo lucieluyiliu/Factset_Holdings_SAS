@@ -18,7 +18,7 @@
 /*#0. Preamble: include auxiliary tables*/
 * creates dual listed companies, institutional type tables, the list of countries to be considered (MSCI ACWI + Luxembourg (LU));
 options dlcreatedir;
-libname factset ('F:/factset/own_v5','F:/factset/common');
+libname factset ('F:/FACTSET/own_v5','F:/FACTSET/common');
 
 libname fswork 'F:/FSWORK/';
 libname sasuser '~/sasuser.v94';

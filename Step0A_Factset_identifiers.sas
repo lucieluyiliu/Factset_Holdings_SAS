@@ -7,7 +7,7 @@
 
 options dlcreatedir;
 
-libname factset ('F:/factset/own_v5','F:/factset/common');
+libname factset ('F:/FACTSET/own_v5','F:/FACTSET/common');
 
 libname fswork 'F:\FSWORK\';
 

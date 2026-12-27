@@ -45,7 +45,7 @@ Join holdings or flows to `fswork.funds`. Joining them to the share-class table 
 | Content | Folder |
 |---|---|
 | Code | `D:/dropbox/factset_holdings` |
-| Raw FactSet data | `F:/factset` |
+| Raw FactSet data | `F:/FACTSET` (uppercase: the server storage is case sensitive) |
 | Output tables (`fswork`) | `F:/FSWORK` |
 
 ## Data cleaning

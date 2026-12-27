@@ -79,6 +79,7 @@ on a.factset_fund_id=b.factset_fund_id;
 
 /*Updated 2025-02-20: use FactSet symbolic tables not wrds securities*/
 /*Security name and security information*/
+/*Updated 2026-12-28: use sym_xc_isin when sym_isin has no ISIN (most European funds)*/
 
 proc sql;
 create table fswork.funds as 
@@ -86,11 +87,17 @@ select a.factset_fund_id, a.factset_inst_entity_id, fund_name,
 d.proper_name as security_name, fund_family, entity_name, parent_name, fund_type, style, 
  etf_type, a.active_flag, fs_ultimate_parent_entity_id, 
   fund_iso, entity_iso, parent_iso,  fund_ticker, a.fsym_id,  
- d.currency,  d.universe_type, c.cusip, b.isin, e.sedol
+ d.currency,  d.universe_type, c.cusip, 
+ case
+    when b.isin is missing then b1.isin
+    else b.isin
+ end as ISIN, 
+ e.sedol
 /* d.fref_listing_exchange,*/
 /*f.fref_exchange_location_code as excountry,*/
 from fswork.funds a 
 left join factset.sym_isin b on a.fsym_id=b.fsym_id
+left join factset.sym_xc_isin b1 on a.fsym_id=b1.fsym_id
 left join factset.sym_cusip c on a.fsym_id=c.fsym_id
 left join factset.sym_coverage d on a.fsym_id=d.fsym_id
 left join factset.sym_sedol e on e.fsym_id=d.fsym_regional_id;

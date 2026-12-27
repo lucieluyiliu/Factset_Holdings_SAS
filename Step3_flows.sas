@@ -3,6 +3,10 @@
 
 /*Author: Lucie Lu, lucie.lu@unimelb.edu.au*/
 
+%include 'D:/Dropbox/factset_holdings/auxiliaries2024.sas';
+%include 'D:/Dropbox/factset_holdings/functions.sas';
+
+
 /*A. FactSet institutional level flows*/
 
 /*Temporary table that adds security location*/

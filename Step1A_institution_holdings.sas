@@ -11,8 +11,8 @@
 
 * creates dual listed companies, institutional type tables, the list of countries to be considered (MSCI ACWI + Luxembourg (LU));
 
-%include 'D:/factset_holdings/auxiliaries2024.sas';
-%include 'D:/factset_holdings/functions.sas';
+%include 'D:/Dropbox/factset_holdings/auxiliaries2024.sas';
+%include 'D:/Dropbox/factset_holdings/functions.sas';
 %let exportfolder=S:/FSWORK/; 
 
 

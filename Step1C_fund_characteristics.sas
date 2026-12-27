@@ -41,14 +41,22 @@ group by factset_fund_id, quarter;
 proc sql; select count(distinct factset_fund_id) from fswork.v1_holdingsmf;
 
 proc sql;
-create table fswork.fund_totalmktcap as 
+create table fswork.fund_totalmktcap as
 select a.factset_fund_id,a.quarter,
 sum(own_mktcap) as totalmktcap
-from fswork.v1_holdingsmf a, fswork.sec_mktcap b 
+from fswork.v1_holdingsmf a, fswork.sec_mktcap b
 where a.fsym_id=b.fsym_id
 and a.quarter=b.quarter
 and own_mktcap gt 0
 group by a.factset_fund_id, a.quarter;
+
+
+/*#1B. Number of securities in fund portfolio*/
+proc sql;
+create table fswork.fund_nsecurities as
+select factset_fund_id, quarter, count(*) as n
+from fswork.v1_holdingsmf
+group by factset_fund_id, quarter;
 
 
 /*Fund portfolio weights*/

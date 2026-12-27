@@ -7,13 +7,13 @@
 
 options dlcreatedir;
 
-libname factset ('S:/factset/own_v5','S:/factset/common');
+libname factset ('F:/factset/own_v5','F:/factset/common');
 
-libname fswork 'S:\FSWORK\';
+libname fswork 'F:\FSWORK\';
 
 libname sasuser '~/sasuser.v94';
 
-%include 'D:\factset_holdings\auxiliaries2024.sas';
+%include 'D:\Dropbox\factset_holdings\auxiliaries2024.sas';
 
 proc sql; create table fswork.ctry as select * from ctry;
 

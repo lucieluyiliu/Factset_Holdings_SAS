@@ -224,7 +224,7 @@ quit;
 
 data FSWORK.Msfsmap;
 %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
-infile 'D:\Dropbox\Flow-based International Spillover\Data\Morningstar\Morningstar universe 2025 February\MSFSmap.csv' delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+infile 'D:\Dropbox\JMP\Data\MSFSmap.csv' delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
    informat FACTSET_FUND_ID $8. ;
    informat FundId $10. ;
    informat FS_name $48. ;

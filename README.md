@@ -1,6 +1,12 @@
 # FactSet_Holdings
 This repository contains SAS code that produces the same results as its companion postgreSQL code
 
+## Citation
+
+If you use this code, please cite:
+
+> Lu, Lucie Yiliu (2026). "Institutional Investment and International Risk-sharing." Working paper, University of Melbourne.
+
 ## Scripts
 
 | Script | Purpose |
